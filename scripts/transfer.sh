@@ -65,7 +65,7 @@ pack)
     || die "pg_dump failed (is the $PGC container running?)"
   docker exec -i "$PGC" pg_restore --list < "$out/db.dump" > /dev/null || die "the dump is not readable"
 
-  ( cd "$out" && shasum -a 256 -- * > SHA256SUMS.tmp && mv SHA256SUMS.tmp SHA256SUMS )
+  ( cd "$out" && find . -maxdepth 1 -type f ! -name 'SHA256SUMS*' ! -name README.md ! -name '.*' | sed 's|^\./||' | sort | xargs shasum -a 256 > SHA256SUMS.tmp && mv SHA256SUMS.tmp SHA256SUMS )
   echo "bundle: $out"; ls -lh "$out" | sed 's/^/  /'
   echo "Copy it to the new machine by a PRIVATE route, then: scripts/transfer.sh unpack <folder>"
   ;;
