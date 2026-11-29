@@ -29,6 +29,8 @@ scripts/transfer.sh pack --with-admin-login   # also carry the admin password fi
 
 It needs the `eflab-postgres` container running (it runs `pg_dump -Fc` and checks the dump with `pg_restore --list`). It only reads: nothing in the repo or the database changes. Copy the folder by USB, `scp`, or a private cloud folder; delete it from the shared place afterwards.
 
+The owner keeps the bundle in a **private** GitHub repo, `duogxaolin/eflab-private` (created 2026-11-29; it holds live keys, so it must stay private — rotate the R2 and efootbase keys if it is ever made public). On the new machine: `gh repo clone duogxaolin/eflab-private ~/eflab-private-bundle`, then `scripts/transfer.sh unpack ~/eflab-private-bundle`. Refresh it after data changes: `scripts/transfer.sh pack ~/eflab-private-bundle` (overwrites the files in that clone), then commit and push there.
+
 ## On the new machine
 
 Prerequisites: Node ≥ 22, `corepack enable` (pnpm 11), Docker (or OrbStack), `python3`, `sqlite3`.
