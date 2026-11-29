@@ -128,6 +128,10 @@ pnpm build       # next build (web) + tsc --noEmit (api / db / shared)
 
 **There is no CI.** Run `pnpm typecheck` and `pnpm test` locally before pushing.
 
+## Moving to another machine
+
+The repo is public: secrets (`.env`, `~/.config/eflab/worker.env`), the `dump/` data, the database and game binaries are git-ignored and must not be force-added. Use `scripts/transfer.sh pack` on the old machine and `scripts/transfer.sh unpack <bundle>` on the new one — see [`docs/machine-transfer.md`](docs/machine-transfer.md). Agents: start with [`AGENTS.md`](AGENTS.md) and `CLAUDE.md`.
+
 ## Endpoints
 
 ```bash

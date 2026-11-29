@@ -53,3 +53,6 @@ tmp/
 # Scratch/notes
 t.txt
 
+
+# Machine-transfer bundles (secrets + data) — must never be committed
+eflab-transfer*/
